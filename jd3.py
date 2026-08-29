@@ -49,6 +49,9 @@ def scrape_jd(keyword, target_count=500):
                 next_btn = page.get_by_text("下一页")
                 if next_btn.count() > 0:
                     next_btn.first.click()
+                    for _ in range(3):
+                        page.evaluate(f"window.scrollTo(0, {random.randint(300, 800)})")
+                        time.sleep(random.uniform(1, 2.5))
                     page.wait_for_timeout(random.uniform(2, 4))
                     page.wait_for_selector('div[data-sku]', timeout=15000)
 
@@ -103,7 +106,7 @@ def scrape_jd(keyword, target_count=500):
                         else:
                             price = "N/A"
                         # 提取店铺（终极解法：直接找包含“店”字的元素，或者“自营”）
-                            shop_locator = item.locator("xpath=//*[contains(text(), '店')]").first
+                        shop_locator = item.locator("xpath=//*[contains(text(), '店')]").first
                         if shop_locator.count() > 0:
                             shop = shop_locator.inner_text().strip()
                         else:
